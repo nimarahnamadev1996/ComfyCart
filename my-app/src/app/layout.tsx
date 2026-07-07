@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { ClerkProvider } from "@clerk/nextjs";
+import { Toaster } from "react-hot-toast";
 
 
 
 import "./globals.css";
+import CustomLayout from "@/layout-provider";
 
 
 const geistSans = Geist({
@@ -32,7 +34,11 @@ export default function RootLayout({
       <html lang="en">
        <body
          className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
-         {children}
+         <CustomLayout>
+          {children}
+         </CustomLayout>
+
+          <Toaster position='top-center' reverseOrder={false} />
        </body>
      </html>
    </ClerkProvider>
