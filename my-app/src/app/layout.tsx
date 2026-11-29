@@ -1,27 +1,23 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import { ClerkProvider } from "@clerk/nextjs";
 import { Toaster } from "react-hot-toast";
-
-
 
 import "./globals.css";
 import CustomLayout from "@/layout-provider";
 
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
 export const metadata: Metadata = {
-  title: "ComfyCart",
-  description: "ComfyCart is a modern marketplace built with Next.js 15",
+  metadataBase: new URL("https://horizonproperties.example.com"),
+  title: {
+    default: "Horizon Properties — Exceptional Homes & Investments",
+    template: "%s | Horizon Properties",
+  },
+  description:
+    "Horizon Properties curates exceptional homes, private estates and investment opportunities in the world's most desirable locations.",
+  openGraph: {
+    title: "Horizon Properties — Exceptional Homes & Investments",
+    description:
+      "Premium properties in prime locations. Find your dream home or the perfect investment with confidence.",
+    type: "website",
+  },
 };
 
 export default function RootLayout({
@@ -30,17 +26,24 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-   <ClerkProvider>
-      <html lang="en">
-       <body
-         className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
-         <CustomLayout>
-          {children}
-         </CustomLayout>
+    <html lang="en">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+          rel="stylesheet"
+        />
+      </head>
+      <body className="antialiased">
+        <CustomLayout>{children}</CustomLayout>
 
-          <Toaster position='top-center' reverseOrder={false} />
-       </body>
-     </html>
-   </ClerkProvider>
+        <Toaster position="top-center" reverseOrder={false} />
+      </body>
+    </html>
   );
 }

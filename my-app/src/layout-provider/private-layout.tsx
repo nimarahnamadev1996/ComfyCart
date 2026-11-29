@@ -1,6 +1,7 @@
 'use client'
 import React, { useEffect, useState } from 'react'
 import { usePathname } from 'next/navigation'
+import { ClerkProvider } from '@clerk/nextjs'
 import toast from 'react-hot-toast'
 
 
@@ -54,10 +55,12 @@ const PrivateLayout = ({ children }: { children: React.ReactNode }) => {
 
 
   return (
-    <div>
-      <Header user={user!} />
-      <div className="p-5">{children}</div>
-    </div>
+    <ClerkProvider>
+      <div>
+        <Header user={user!} />
+        <div className="p-5">{children}</div>
+      </div>
+    </ClerkProvider>
   )
 }
 

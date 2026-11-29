@@ -44,6 +44,19 @@ export default {
   			border: 'hsl(var(--border))',
   			input: 'hsl(var(--input))',
   			ring: 'hsl(var(--ring))',
+  			navy: {
+  				DEFAULT: '#0A1128',
+  				deep: '#070C1C',
+  				soft: '#141E3F'
+  			},
+  			ink: '#05070A',
+  			ivory: '#FAF9F6',
+  			gold: {
+  				DEFAULT: '#C5A059',
+  				soft: '#D8BC85'
+  			},
+  			mist: '#EDF0F4',
+  			sand: '#F1ECE3',
   			chart: {
   				'1': 'hsl(var(--chart-1))',
   				'2': 'hsl(var(--chart-2))',
@@ -51,6 +64,10 @@ export default {
   				'4': 'hsl(var(--chart-4))',
   				'5': 'hsl(var(--chart-5))'
   			}
+  		},
+  		fontFamily: {
+  			display: ['var(--font-display)'],
+  			sans: ['var(--font-body)']
   		},
   		borderRadius: {
   			lg: 'var(--radius)',
